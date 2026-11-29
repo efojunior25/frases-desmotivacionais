@@ -39,6 +39,7 @@ NOME = CONFIG["nome"]
 DOMINIO = re.sub(r"^https?://", "", URL)
 ANUNCIOS = CONFIG.get("anuncios", {})
 POR_PAGINA = int(CONFIG.get("frases_por_pagina", 10))
+DATA_POLITICA = "29/11/2026"  # data da última mudança no texto da política de privacidade
 ICONES = json.loads((RAIZ / "icones.json").read_text(encoding="utf-8"))
 
 
@@ -300,6 +301,7 @@ def cartao(f):
   <a class="cartao-img" href="{url_frase(f)}">{imagem_frase(f)}</a>
   <div class="cartao-info">
     <div class="cartao-topo"><a class="rotulo" href="/categoria/{c['slug']}/">{escape(c['nome'])}</a><span class="numero">nº {f['num']}</span></div>
+    <p class="cartao-texto">{escape(f['texto'])}</p>
     {botoes_compartilhar(f)}
     <a class="mais" href="/categoria/{c['slug']}/">Mais frases de {escape(c['nome'].lower())} →</a>
   </div>
@@ -392,6 +394,7 @@ def gerar_frase(f, anterior, proxima):
   <h1>Frase desmotivacional de {escape(c['nome'].lower())} nº {f['num']}</h1>
   <article class="frase-unica">
     {imagem_frase(f, grande=True)}
+    <p class="frase-texto">{escape(f['texto'])}</p>
     {botoes_compartilhar(f, grande=True)}
     <nav class="navega" aria-label="Outras frases">
       <a class="btn btn-contorno" href="{url_frase(anterior)}" rel="prev">← Anterior</a>
@@ -419,11 +422,11 @@ def gerar_institucionais():
     email = escape(CONFIG["email_contato"])
     pagina_texto("/contato/", "Contato", f'<p>Sugestões de frases, parcerias ou pedidos de remoção: <a href="mailto:{email}">{email}</a>.</p>')
     pagina_texto("/politica-de-privacidade/", "Política de privacidade", f"""
-<p>Última atualização: {date.today().strftime('%d/%m/%Y')}.</p>
+<p>Última atualização: {DATA_POLITICA}.</p>
 <h2>Dados coletados</h2>
 <p>Não pedimos cadastro nem guardamos dados pessoais. Usamos o Cloudflare Web Analytics, que conta visitas sem cookies e sem identificar você.</p>
 <h2>Anúncios</h2>
-<p>Este site exibe anúncios de empresas parceiras, que podem usar cookies e tecnologias parecidas para mostrar anúncios e medir resultados. Essas empresas têm suas próprias políticas de privacidade. Você pode limpar ou bloquear cookies nas configurações do seu navegador.</p>
+<p>Este site exibe anúncios da rede Adsterra, empresa parceira. A Adsterra pode usar cookies e tecnologias parecidas para mostrar anúncios e medir resultados, e tem a sua própria política de privacidade. Você pode limpar ou bloquear cookies nas configurações do seu navegador.</p>
 <h2>Seus direitos (LGPD)</h2>
 <p>Você pode pedir informações ou a exclusão de dados escrevendo para <a href="mailto:{email}">{email}</a>.</p>""")
     corpo = """<main class="principal texto"><h1>Busca</h1>

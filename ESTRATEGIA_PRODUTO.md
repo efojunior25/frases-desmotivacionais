@@ -44,12 +44,12 @@
 | Conta Cloudflare dedicada | Feita: a conta do site está separada da conta pessoal | Nenhuma. Os outros projetos ficam na conta pessoal |
 | Conta Adsterra e aprovação do site | Não criada | Criar conta, conferir os requisitos de aprovação e enviar o site |
 | Google Search Console | Feito: domínio verificado por registro TXT no DNS do Cloudflare, e `sitemap.xml` enviado (242 URLs, status "Processado") | Acompanhar indexação e erros na aba Páginas |
-| Política de privacidade | Cita "empresas parceiras" de forma genérica. A data muda a cada build | Citar o Adsterra como parceiro e fixar a data |
+| Política de privacidade | Feito: cita a Adsterra como parceira e tem data fixa (29/11/2026). A menção só fica correta depois que a conta for aprovada e o código estiver no ar | Conferir o texto quando a Adsterra for ativada |
 | Testes automatizados | Nenhum | Aceitável agora. O build é validado a cada mudança |
 
 ### 2.3 Riscos técnicos antes da ativação
 
-1. **Texto da frase não aparece como texto visível.** Nas páginas, a frase existe só no `alt` da imagem e no `<title>`. O `<h1>` diz "Frase desmotivacional de X nº N". Isso pode ser lido como conteúdo fino pelo Google. Ação: mostrar o texto da frase na página e nos cartões.
+1. **Texto da frase não aparece como texto visível.** Nas páginas, a frase existe só no `alt` da imagem e no `<title>`. O `<h1>` diz "Frase desmotivacional de X nº N". Isso pode ser lido como conteúdo fino pelo Google. Feito: o texto aparece abaixo da imagem, na página da frase e no cartão da home.
 2. **Código do anunciante pode não aparecer.** Testado em ambiente local com um script no estilo `document.write`: quando é criado depois do carregamento, o Chrome bloqueia a escrita e o anúncio não aparece. A página não some. Correção feita no `build.py` e no `app.js`: o anúncio é escrito durante a leitura da página, e a página recarrega ao aceitar. Testado com visita nova, aceite, visita com cookie aceito e recusa, usando código com `document.write` e código que cria elementos. Falta testar o código real da Adsterra depois que a conta for criada.
 3. **Data da política de privacidade.** `date.today()` muda a "última atualização" a cada build. Ação: usar uma data fixa.
 4. **Limite de arquivos do Cloudflare.** O plano gratuito permite 20.000 arquivos de asset por versão. Cada frase gera cerca de 3 arquivos (página e duas imagens). O teto prático fica na casa de 6.000 frases, bem acima do que existe hoje.
@@ -138,7 +138,7 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 - Criar a conta Cloudflare dedicada, ativar o Web Analytics e colar o token em `config.json`.
 - Cadastrar o site no Google Search Console e enviar o `sitemap.xml`.
 - Criar a conta Adsterra, enviar o site para aprovação e preparar os códigos.
-- Corrigir: texto visível da frase nas páginas e data fixa na política de privacidade, citando o Adsterra.
+- Feito: texto visível da frase nas páginas e cartões, e data fixa na política de privacidade, citando o Adsterra.
 - Testar o código de anúncio em ambiente local antes de publicar.
 - Criar 30 frases novas, em lotes nos fins de semana.
 - Criar uma variante vertical (1000×1500) das imagens no `build.py` e começar a postar pelo menos 3 pins por semana no Pinterest.
@@ -166,7 +166,7 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 1. **Criar a conta Cloudflare dedicada** e ativar o Web Analytics. Colar o token no campo `cloudflare_analytics_token` de `config.json`.
 2. **Criar a conta Adsterra**, conferir os requisitos de aprovação e os saques mínimos no painel, e enviar o site para análise.
-3. **Corrigir o texto visível da frase** nas páginas e fixar a data da política de privacidade. Posso fazer essa alteração no código se você aprovar.
+3. **Feito:** texto visível da frase nas páginas e cartões, e data fixa na política de privacidade. Falta só o passo 2, que depende da criação da conta Adsterra.
 
 ---
 
