@@ -832,6 +832,126 @@
     {
       "texto": "Você postou pra mostrar que está bem. Ninguém perguntou.",
       "categoria": "internet"
+    },
+    {
+      "texto": "O tio do churrasco entende de política, de futebol e da sua vida. Sem nunca ter perguntado.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Sua mãe pergunta se você comeu. Você diz que sim. Ela já sabe que não.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "No almoço de família, o assunto principal é a sua vida. Sua presença é opcional.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Seu primo virou exemplo para a família. Agora ele é o exemplo de tudo que você não fez.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Você pesquisou os sintomas na internet. Agora tem todos, menos a cura.",
+      "categoria": "internet"
+    },
+    {
+      "texto": "Mandou mensagem no grupo e só você leu. Como sempre.",
+      "categoria": "internet"
+    },
+    {
+      "texto": "A notificação era de atualização. Você perdeu o dia inteiro atualizando.",
+      "categoria": "internet"
+    },
+    {
+      "texto": "Você ficou horas no celular e não lembra de nada. Nem da senha do Wi-Fi.",
+      "categoria": "internet"
+    },
+    {
+      "texto": "A sua disposição de segunda tem a mesma energia de um celular com 3% de bateria.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "Você acordou e a sua primeira vontade foi fingir que não acordou.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "O relógio marca 7h, mas a sua alma ainda marca domingo.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "O crachá tem o seu nome. A empresa só lembra do seu número.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "Reunião às sete da noite, para discutir o seu horário de saída.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "Você responde e-mail de madrugada. O chefe dorme e acha que você também.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "Ela pediu espaço. Você ficou com o espaço, e ela ficou com a casa.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Namorar é caro. Ficar solteiro também, só que sem o jantar a dois.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Dia dos namorados: você comemorou pedindo comida e assistindo a um filme sozinho.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Você comprou uma garrafa de água de dois litros. Ela ainda está cheia.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "O treino de hoje foi esticar o braço até o pote de sorvete.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "Você subiu na balança, e ela fingiu que não viu.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "Você economizou cinco reais num cupom de desconto. Comprando algo de cinquenta.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "O seu plano de economia começou em janeiro. Ainda está no rascunho.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "O cartão de crédito tem parcelas sem juros. A dívida tem parcelas sem fim.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "Você fez um resumo lindo da matéria. Esqueceu de ler o resumo.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "Os cadernos ficaram lindos e organizados. Só faltou a matéria.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "Você marcou o estudo na agenda. A agenda estudou também: nada.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "Aos vinte anos você tinha planos. Aos trinta, só tem o carnê.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Você aprendeu a cozinhar. Mas só pedindo pelo aplicativo.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Você quer dormir cedo todos os dias. Desde a época em que dormia cedo.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Você decidiu começar a vida amanhã. Hoje ela já começou sem você.",
+      "categoria": "vida-adulta"
     }
   ]
 }
