@@ -135,14 +135,14 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 ### Curto prazo (dias 1–30): ativar e medir
 
-- Criar a conta Cloudflare dedicada, ativar o Web Analytics e colar o token em `config.json`.
-- Cadastrar o site no Google Search Console e enviar o `sitemap.xml`.
+- Feito: conta Cloudflare dedicada e Web Analytics coletando visitas. O token continua vazio, por decisão, para não contar visitas duas vezes.
+- Feito: site no Search Console, sitemap processado e indexação da home solicitada. Acompanhar nos próximos dias.
 - Feito: conta Adsterra criada, site aprovado, quatro blocos ativos no site e conferidos no domínio. O topo troca 728x90 por 320x50 no celular (largura até 767 px), na leitura da página.
 - Feito: texto visível da frase nas páginas e cartões, e data fixa na política de privacidade, citando o Adsterra.
-- Testar o código de anúncio em ambiente local antes de publicar.
-- Feito: 30 frases novas no ar. Com as 26 seguintes, são 250 no site.
+- Feito: código de anúncio testado localmente antes da publicação.
+- Feito: 300 frases no site, com as 30 e as 26 seguintes do roteiro.
 - Feito: variante vertical 1000×1500 de cada frase, em `/img/<slug>-vertical.jpg`, gerada pelo `build.py`. Falta começar a postar pelo menos 3 pins por semana no Pinterest.
-- **Marco do dia 30:** anúncios no ar, analytics coletando e linha de base de visitas definida.
+- **Marco do dia 30 (29/12/2026):** anúncios no ar e analytics coletando, já feitos. Falta definir a linha de base de visitas nesse dia.
 
 ### Médio prazo (dias 31–60): ganhar tráfego e medir RPM
 
@@ -154,7 +154,7 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 ### Longo prazo (dias 61–90 e além): escalar e replicar
 
-- Chegar a cerca de 300 frases e criar categorias sazonais, como Natal, Ano Novo e Carnaval (fevereiro de 2027).
+- Feito: 300 frases no site. Categorias de Natal e Ano Novo no ar. Falta a de Carnaval (fevereiro de 2027).
 - Automatizar a geração de pins e o agendamento de postagens.
 - **Marco do dia 90 (28/02/2027):** decidir entre o gerador de nicho (Modelo 3) e mais conteúdo.
 - Plano pago só se houver tráfego sustentado (premissa: acima de 20 mil visitas/mês) e uma validação positiva do público.
@@ -162,11 +162,13 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 ---
 
-## 5. Próximos 3 passos imediatos (esta semana)
+## 5. Próximos passos
 
-1. **Criar a conta Cloudflare dedicada** e ativar o Web Analytics. Colar o token no campo `cloudflare_analytics_token` de `config.json`.
-2. **Criar a conta Adsterra**, conferir os requisitos de aprovação e os saques mínimos no painel, e enviar o site para análise.
-3. **Feito:** texto visível da frase nas páginas e cartões, e data fixa na política de privacidade. Falta só o passo 2, que depende da criação da conta Adsterra.
+1. **Feito:** conta Cloudflare dedicada e Web Analytics. O token continua vazio, por decisão.
+2. **Feito:** conta Adsterra criada, site aprovado e quatro blocos no ar.
+3. **Feito:** texto visível da frase nas páginas e cartões, e data fixa na política de privacidade.
+4. **Você:** criar a conta do Pinterest, se quiser que eu prepare os pins, e postar pelo menos 3 por semana.
+5. **Eu:** definir a linha de base de visitas no dia 30 (29/12/2026).
 
 ---
 
