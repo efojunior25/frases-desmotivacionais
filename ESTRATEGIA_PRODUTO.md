@@ -42,7 +42,7 @@
 |---|---|---|
 | Analytics | Web Analytics já cadastrado para `frasesdesmotivacionais.com.br`, com injeção automática, e o painel já mostra visitas. O HTML publicado ainda não traz o script. `cloudflare_analytics_token` continua vazio de propósito | Manter vazio, para não contar visitas duas vezes. Confirmar no painel após o próximo deploy |
 | Conta Cloudflare dedicada | Feita: a conta do site está separada da conta pessoal | Nenhuma. Os outros projetos ficam na conta pessoal |
-| Conta Adsterra e aprovação do site | Não criada | Criar conta, conferir os requisitos de aprovação e enviar o site |
+| Conta Adsterra e aprovação do site | Feito: site cadastrado e aprovado na conta `efojunior25`, que também tem o prupru.org. O site tem 9 blocos ativos, os mesmos formatos do prupru.org | Colocar os códigos dos blocos no `config.json` e testar. Os códigos não puderam ser copiados pelo navegador |
 | Google Search Console | Feito: domínio verificado por registro TXT no DNS do Cloudflare, e `sitemap.xml` enviado (242 URLs, status "Processado") | Acompanhar indexação e erros na aba Páginas |
 | Política de privacidade | Feito: cita a Adsterra como parceira e tem data fixa (29/11/2026). A menção só fica correta depois que a conta for aprovada e o código estiver no ar | Conferir o texto quando a Adsterra for ativada |
 | Testes automatizados | Nenhum | Aceitável agora. O build é validado a cada mudança |
@@ -137,11 +137,11 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 - Criar a conta Cloudflare dedicada, ativar o Web Analytics e colar o token em `config.json`.
 - Cadastrar o site no Google Search Console e enviar o `sitemap.xml`.
-- Criar a conta Adsterra, enviar o site para aprovação e preparar os códigos.
+- Feito: conta Adsterra criada e site aprovado. Falta colocar os códigos dos blocos no `config.json`.
 - Feito: texto visível da frase nas páginas e cartões, e data fixa na política de privacidade, citando o Adsterra.
 - Testar o código de anúncio em ambiente local antes de publicar.
 - Criar 30 frases novas, em lotes nos fins de semana.
-- Criar uma variante vertical (1000×1500) das imagens no `build.py` e começar a postar pelo menos 3 pins por semana no Pinterest.
+- Feito: variante vertical 1000×1500 de cada frase, em `/img/<slug>-vertical.jpg`, gerada pelo `build.py`. Falta começar a postar pelo menos 3 pins por semana no Pinterest.
 - **Marco do dia 30:** anúncios no ar, analytics coletando e linha de base de visitas definida.
 
 ### Médio prazo (dias 31–60): ganhar tráfego e medir RPM

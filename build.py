@@ -90,31 +90,41 @@ def quebrar(draw, texto, fonte, largura):
     return linhas
 
 
-def gerar_imagem(frase, destino_jpg, destino_webp):
-    W = H = 1080
-    margem = 110
+def desenhar(frase, W, H, margem, rodape, tam_max, marca_tam):
+    """Desenha a frase centralizada num cartão W x H, com a marca do site embaixo."""
     fundo, cor = paleta(frase)
     img = Image.new("RGB", (W, H), fundo)
     d = ImageDraw.Draw(img)
-    area_h = H - 2 * margem - 90
-    for tam in range(112, 40, -4):
+    area_h = H - 2 * margem - rodape
+    for tam in range(tam_max, 40, -4):
         fonte = ImageFont.truetype(str(FONTE_TITULO), tam)
         linhas = quebrar(d, frase["texto"], fonte, W - 2 * margem)
         altura_linha = int(tam * 1.18)
         if altura_linha * len(linhas) <= area_h:
             break
-    y = (H - 90 - altura_linha * len(linhas)) // 2
+    y = (H - rodape - altura_linha * len(linhas)) // 2
     for linha in linhas:
         d.text((margem, y), linha, font=fonte, fill=cor)
         y += altura_linha
-    marca = ImageFont.truetype(str(FONTE_TEXTO), 34)
+    marca = ImageFont.truetype(str(FONTE_TEXTO), marca_tam)
     try:
         marca.set_variation_by_name("SemiBold")
     except Exception:
         pass
     d.text((margem, H - margem - 10), DOMINIO, font=marca, fill=cor)
+    return img
+
+
+def gerar_imagem(frase, destino_jpg, destino_webp):
+    img = desenhar(frase, 1080, 1080, 110, 90, 112, 34)
     img.save(destino_jpg, "JPEG", quality=86, optimize=True, progressive=True)
     img.resize((540, 540), Image.LANCZOS).save(destino_webp, "WEBP", quality=82)
+
+
+def gerar_vertical(frase, destino_jpg):
+    """Versão 1000 x 1500 (proporção 2:3), para o Pinterest."""
+    img = desenhar(frase, 1000, 1500, 100, 120, 140, 34)
+    img.save(destino_jpg, "JPEG", quality=86, optimize=True, progressive=True)
 
 
 # ---------- html ----------
@@ -470,8 +480,12 @@ def main():
         jpg, webp = cache / f"{chave}.jpg", cache / f"{chave}.webp"
         if not jpg.exists():
             gerar_imagem(f, jpg, webp)
+        vertical = cache / f"{chave}-vertical.jpg"
+        if not vertical.exists():
+            gerar_vertical(f, vertical)
         shutil.copy(jpg, DIST / "img" / f"{f['slug']}.jpg")
         shutil.copy(webp, DIST / "img" / f"{f['slug']}-540.webp")
+        shutil.copy(vertical, DIST / "img" / f"{f['slug']}-vertical.jpg")
     destaque = next((f for f in FRASES if f.get("destaque")), FRASES[0])
     shutil.copy(DIST / "img" / f"{destaque['slug']}.jpg", DIST / "og-padrao.jpg")
 
