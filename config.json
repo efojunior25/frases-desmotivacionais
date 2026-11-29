@@ -6,10 +6,10 @@
   "frases_por_pagina": 10,
   "cloudflare_analytics_token": "",
   "anuncios": {
-    "cabecalho_html": "",
-    "topo": "",
-    "lateral": "",
-    "entre_frases": "",
-    "rodape": ""
+    "cabecalho_html": "<script>atOptions = {'key' : '13c60d2264e737cceab3de050a9464b0', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/13c60d2264e737cceab3de050a9464b0\"></script>",
+    "topo": "<script>atOptions = {'key' : 'a8b2c6c746a42a3ffdc05bf8deb5bc5b', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/a8b2c6c746a42a3ffdc05bf8deb5bc5b\"></script>",
+    "lateral": "<script>atOptions = {'key' : '2b2d3c185c50eeb0979060ad30ac5c43', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/2b2d3c185c50eeb0979060ad30ac5c43\"></script>",
+    "entre_frases": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/62b1d2ea91dfca746a2d0021fe543287\"></script><div id=\"container-62b1d2ea91dfca746a2d0021fe543287\"></div>",
+    "rodape": "<script>atOptions = {'key' : '4276104e0d1bdc834375747dd06cac5a', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/4276104e0d1bdc834375747dd06cac5a\"></script>"
   }
 }
