@@ -40,7 +40,7 @@
 
 | Item | Situação | Ação |
 |---|---|---|
-| Analytics | Web Analytics já cadastrado para `frasesdesmotivacionais.com.br`, com injeção automática, e o painel já mostra visitas. O HTML publicado ainda não traz o script. `cloudflare_analytics_token` continua vazio de propósito | Manter vazio, para não contar visitas duas vezes. Confirmar no painel após o próximo deploy |
+| Analytics | Web Analytics já cadastrado para `frasesdesmotivacionais.com.br`, com injeção automática, e o painel já mostra visitas. O HTML publicado ainda não traz o script. `cloudflare_analytics_token` continua vazio de propósito | Manter vazio, para não contar visitas duas vezes. Confirmado em 29/11: o painel registra visitas (2 visitas e 4 visualizações nas últimas 24 h) |
 | Conta Cloudflare dedicada | Feita: a conta do site está separada da conta pessoal | Nenhuma. Os outros projetos ficam na conta pessoal |
 | Conta Adsterra e aprovação do site | Feito: site cadastrado e aprovado na conta `efojunior25`, que também tem o prupru.org. O site tem 9 blocos ativos, os mesmos formatos do prupru.org. Códigos de 4 blocos no `config.json`: topo (728x90), entre frases (Native), lateral (300x250) e rodapé (468x60). O slot de cabeçalho ficou vazio, porque o banner 320x50 ficava invisível dentro do `<head>`. Popunder, Social Bar, 160x300 e 160x600 ficam sem slot | Testado no domínio ao vivo: os três iframes visíveis carregam conteúdo, sem erro. No celular (até 767 px), o topo mostra o 320x50 em vez do 728x90 |
 | Google Search Console | Feito: domínio verificado por registro TXT no DNS do Cloudflare, e `sitemap.xml` enviado (242 URLs, status "Processado") | Acompanhar indexação e erros na aba Páginas |
