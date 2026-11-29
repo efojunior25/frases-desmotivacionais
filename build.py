@@ -39,6 +39,7 @@ NOME = CONFIG["nome"]
 DOMINIO = re.sub(r"^https?://", "", URL)
 ANUNCIOS = CONFIG.get("anuncios", {})
 POR_PAGINA = int(CONFIG.get("frases_por_pagina", 10))
+DATA_POLITICA = "29/11/2026"  # data da última mudança no texto da política de privacidade
 ICONES = json.loads((RAIZ / "icones.json").read_text(encoding="utf-8"))
 
 
@@ -89,38 +90,60 @@ def quebrar(draw, texto, fonte, largura):
     return linhas
 
 
-def gerar_imagem(frase, destino_jpg, destino_webp):
-    W = H = 1080
-    margem = 110
+def desenhar(frase, W, H, margem, rodape, tam_max, marca_tam):
+    """Desenha a frase centralizada num cartão W x H, com a marca do site embaixo."""
     fundo, cor = paleta(frase)
     img = Image.new("RGB", (W, H), fundo)
     d = ImageDraw.Draw(img)
-    area_h = H - 2 * margem - 90
-    for tam in range(112, 40, -4):
+    area_h = H - 2 * margem - rodape
+    for tam in range(tam_max, 40, -4):
         fonte = ImageFont.truetype(str(FONTE_TITULO), tam)
         linhas = quebrar(d, frase["texto"], fonte, W - 2 * margem)
         altura_linha = int(tam * 1.18)
         if altura_linha * len(linhas) <= area_h:
             break
-    y = (H - 90 - altura_linha * len(linhas)) // 2
+    y = (H - rodape - altura_linha * len(linhas)) // 2
     for linha in linhas:
         d.text((margem, y), linha, font=fonte, fill=cor)
         y += altura_linha
-    marca = ImageFont.truetype(str(FONTE_TEXTO), 34)
+    marca = ImageFont.truetype(str(FONTE_TEXTO), marca_tam)
     try:
         marca.set_variation_by_name("SemiBold")
     except Exception:
         pass
     d.text((margem, H - margem - 10), DOMINIO, font=marca, fill=cor)
+    return img
+
+
+def gerar_imagem(frase, destino_jpg, destino_webp):
+    img = desenhar(frase, 1080, 1080, 110, 90, 112, 34)
     img.save(destino_jpg, "JPEG", quality=86, optimize=True, progressive=True)
     img.resize((540, 540), Image.LANCZOS).save(destino_webp, "WEBP", quality=82)
+
+
+def gerar_vertical(frase, destino_jpg):
+    """Versão 1000 x 1500 (proporção 2:3), para o Pinterest."""
+    img = desenhar(frase, 1000, 1500, 100, 120, 140, 34)
+    img.save(destino_jpg, "JPEG", quality=86, optimize=True, progressive=True)
 
 
 # ---------- html ----------
 
 def protegido(codigo):
-    """Os scripts de anúncio só rodam depois que o visitante aceita os cookies (app.js ativa)."""
-    return re.sub(r"<script\b", '<script type="text/plain" data-anuncio', codigo)
+    """Anúncio só é escrito na página se o visitante já aceitou os cookies.
+
+    O código entra com document.write durante a leitura da página, porque anúncios
+    que usam document.write não funcionam quando são criados depois do carregamento.
+    Por isso, ao aceitar, o app.js recarrega a página.
+    """
+    if not codigo:
+        return ""
+    trecho = json.dumps(codigo).replace("</", "<\\/").replace("<!--", "<\\!--")
+    return (
+        "<script>try{if(localStorage.getItem('cookies')==='sim')document.write("
+        + trecho
+        + ")}catch(e){}</script>"
+    )
 
 
 def anuncio(chave, classe):
@@ -288,6 +311,7 @@ def cartao(f):
   <a class="cartao-img" href="{url_frase(f)}">{imagem_frase(f)}</a>
   <div class="cartao-info">
     <div class="cartao-topo"><a class="rotulo" href="/categoria/{c['slug']}/">{escape(c['nome'])}</a><span class="numero">nº {f['num']}</span></div>
+    <p class="cartao-texto">{escape(f['texto'])}</p>
     {botoes_compartilhar(f)}
     <a class="mais" href="/categoria/{c['slug']}/">Mais frases de {escape(c['nome'].lower())} →</a>
   </div>
@@ -380,6 +404,7 @@ def gerar_frase(f, anterior, proxima):
   <h1>Frase desmotivacional de {escape(c['nome'].lower())} nº {f['num']}</h1>
   <article class="frase-unica">
     {imagem_frase(f, grande=True)}
+    <p class="frase-texto">{escape(f['texto'])}</p>
     {botoes_compartilhar(f, grande=True)}
     <nav class="navega" aria-label="Outras frases">
       <a class="btn btn-contorno" href="{url_frase(anterior)}" rel="prev">← Anterior</a>
@@ -407,11 +432,11 @@ def gerar_institucionais():
     email = escape(CONFIG["email_contato"])
     pagina_texto("/contato/", "Contato", f'<p>Sugestões de frases, parcerias ou pedidos de remoção: <a href="mailto:{email}">{email}</a>.</p>')
     pagina_texto("/politica-de-privacidade/", "Política de privacidade", f"""
-<p>Última atualização: {date.today().strftime('%d/%m/%Y')}.</p>
+<p>Última atualização: {DATA_POLITICA}.</p>
 <h2>Dados coletados</h2>
 <p>Não pedimos cadastro nem guardamos dados pessoais. Usamos o Cloudflare Web Analytics, que conta visitas sem cookies e sem identificar você.</p>
 <h2>Anúncios</h2>
-<p>Este site exibe anúncios de empresas parceiras, que podem usar cookies e tecnologias parecidas para mostrar anúncios e medir resultados. Essas empresas têm suas próprias políticas de privacidade. Você pode limpar ou bloquear cookies nas configurações do seu navegador.</p>
+<p>Este site exibe anúncios da rede Adsterra, empresa parceira. A Adsterra pode usar cookies e tecnologias parecidas para mostrar anúncios e medir resultados, e tem a sua própria política de privacidade. Você pode limpar ou bloquear cookies nas configurações do seu navegador.</p>
 <h2>Seus direitos (LGPD)</h2>
 <p>Você pode pedir informações ou a exclusão de dados escrevendo para <a href="mailto:{email}">{email}</a>.</p>""")
     corpo = """<main class="principal texto"><h1>Busca</h1>
@@ -455,8 +480,12 @@ def main():
         jpg, webp = cache / f"{chave}.jpg", cache / f"{chave}.webp"
         if not jpg.exists():
             gerar_imagem(f, jpg, webp)
+        vertical = cache / f"{chave}-vertical.jpg"
+        if not vertical.exists():
+            gerar_vertical(f, vertical)
         shutil.copy(jpg, DIST / "img" / f"{f['slug']}.jpg")
         shutil.copy(webp, DIST / "img" / f"{f['slug']}-540.webp")
+        shutil.copy(vertical, DIST / "img" / f"{f['slug']}-vertical.jpg")
     destaque = next((f for f in FRASES if f.get("destaque")), FRASES[0])
     shutil.copy(DIST / "img" / f"{destaque['slug']}.jpg", DIST / "og-padrao.jpg")
 
