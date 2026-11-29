@@ -119,8 +119,20 @@ def gerar_imagem(frase, destino_jpg, destino_webp):
 # ---------- html ----------
 
 def protegido(codigo):
-    """Os scripts de anúncio só rodam depois que o visitante aceita os cookies (app.js ativa)."""
-    return re.sub(r"<script\b", '<script type="text/plain" data-anuncio', codigo)
+    """Anúncio só é escrito na página se o visitante já aceitou os cookies.
+
+    O código entra com document.write durante a leitura da página, porque anúncios
+    que usam document.write não funcionam quando são criados depois do carregamento.
+    Por isso, ao aceitar, o app.js recarrega a página.
+    """
+    if not codigo:
+        return ""
+    trecho = json.dumps(codigo).replace("</", "<\\/").replace("<!--", "<\\!--")
+    return (
+        "<script>try{if(localStorage.getItem('cookies')==='sim')document.write("
+        + trecho
+        + ")}catch(e){}</script>"
+    )
 
 
 def anuncio(chave, classe):
