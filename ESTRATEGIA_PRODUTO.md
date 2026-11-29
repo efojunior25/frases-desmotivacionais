@@ -27,14 +27,14 @@
 
 | Área | Situação |
 |---|---|
-| Conteúdo | 194 frases em 9 categorias, em `frases.json`. Novas frases entram no fim do arquivo. |
-| Páginas e SEO | 244 páginas geradas: início, paginação, categorias, frases, sobre, contato, privacidade. Inclui sitemap, robots, canonical e Open Graph. |
+| Conteúdo | 250 frases em 9 categorias, em `frases.json`. Novas frases entram no fim do arquivo. |
+| Páginas e SEO | 308 páginas geradas: início, paginação, categorias, frases, sobre, contato, privacidade. Inclui sitemap, robots, canonical e Open Graph. |
 | Compartilhamento | WhatsApp, Facebook, Pinterest, X, Telegram, download da imagem e compartilhamento nativo (Instagram etc.) no celular. |
 | Busca e frase aleatória | Feitas no navegador, usando `busca.json`. Funciona bem nesta escala. |
-| Cookies (LGPD) | Banner com Aceitar e Recusar. Os anúncios só entram na página depois do aceite: o código é escrito durante a leitura da página e, ao aceitar ou recusar depois de ter aceitado, a página recarrega. Alterações no working tree, ainda não commitadas |
-| Slots de anúncio | Cinco posições em `config.json` (cabeçalho HTML, topo, lateral, entre frases, rodapé). Todas vazias, prontas para o código da rede. |
+| Cookies (LGPD) | Banner com Aceitar e Recusar. Os anúncios só entram na página depois do aceite: o código é escrito durante a leitura da página e, ao aceitar ou recusar depois de ter aceitado, a página recarrega. |
+| Slots de anúncio | Cinco posições em `config.json`. Quatro estão no ar (topo, entre frases, lateral e rodapé), e o topo troca para 320x50 no celular. O cabeçalho ficou vazio, porque o banner ficava invisível dentro do `<head>`. |
 | Hospedagem | Cloudflare Workers com assets estáticos. No plano gratuito, requisições de arquivos estáticos são ilimitadas. |
-| Build | `python3 build.py` roda sem erro. Gera 244 páginas, 388 imagens e um sitemap com 242 URLs. |
+| Build | `python3 build.py` roda sem erro. Gera 308 páginas, 750 imagens e um sitemap com 306 URLs. |
 
 ### 2.2 O que falta para ativar e medir
 
@@ -140,14 +140,14 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 - Feito: conta Adsterra criada, site aprovado, quatro blocos ativos no site e conferidos no domínio. O topo troca 728x90 por 320x50 no celular (largura até 767 px), na leitura da página.
 - Feito: texto visível da frase nas páginas e cartões, e data fixa na política de privacidade, citando o Adsterra.
 - Testar o código de anúncio em ambiente local antes de publicar.
-- Criar 30 frases novas, em lotes nos fins de semana.
+- Feito: 30 frases novas no ar. Com as 26 seguintes, são 250 no site.
 - Feito: variante vertical 1000×1500 de cada frase, em `/img/<slug>-vertical.jpg`, gerada pelo `build.py`. Falta começar a postar pelo menos 3 pins por semana no Pinterest.
 - **Marco do dia 30:** anúncios no ar, analytics coletando e linha de base de visitas definida.
 
 ### Médio prazo (dias 31–60): ganhar tráfego e medir RPM
 
 - Revisar RPM e visitas no Adsterra e no Cloudflare. Ajustar a posição de cada formato.
-- Chegar a cerca de 250 frases.
+- Feito antes do prazo: 250 frases no site.
 - Publicar um post mensal de transparência com visitas, RPM e receita. Isso vira material de portfólio.
 - Testar afiliados em uma categoria (Modelo 2).
 - **Marco do dia 60 (28/01/2027):** meta de US$ 300/mês. Se os dados mostrarem outro cenário, recalibrar a meta.
