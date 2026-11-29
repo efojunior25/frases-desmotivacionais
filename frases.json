@@ -952,6 +952,110 @@
     {
       "texto": "Você decidiu começar a vida amanhã. Hoje ela já começou sem você.",
       "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Domingo à noite, a sua alma já sabe que a semana começou.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "A segunda-feira chega sem avisar. O cansaço, também.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "Cinco dias de trabalho e dois de ressaca. A conta nunca fecha.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "O seu café da manhã é o único momento em que você decide alguma coisa.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "A reunião que era rápida durou o resto da semana.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "O chefe pediu um relatório urgente. Para amanhã, na semana que vem.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "Ela disse que você é um ótimo amigo. Você já era amigo dela.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Ele mudou de número sem avisar. Você só percebeu quando parou de receber a fatura.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Esse é o relacionamento que você planejou. O plano era outro, mas tudo bem.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "O personal disse que você está evoluindo. Você está evoluindo para o sofá.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "A sua meta era perder dez quilos. O hambúrguer ganhou o campeonato.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "A academia lota em janeiro e esvazia em fevereiro. Você é a estatística.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "Você tem um investimento. É aquele que você esqueceu que fez.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "A promoção era por tempo limitado. O seu salário também.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "O saldo da conta principal está positivo. A da outra, nem tanto.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "Você passou de ano por sorte. Agora precisa dela para a vida inteira.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "A biblioteca tem silêncio, café e livros. Só falta você abrir um.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "Estudar em grupo é dividir a culpa em quatro partes.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "Você decidiu ser adulto, sem nunca ter descoberto o que é isso.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Rotina é isso: acordar, trabalhar, dormir e repetir até o fim.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "O seu futuro está logo ali. Só falta o seu salário chegar.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Seu pai te ensinou a dirigir. Você ainda lembra da briga no caminho.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Em toda festa, alguém pergunta quando você vai casar. Você pergunta quando eles vão parar.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "O primo que mora longe aparece em todo almoço. E é sempre o primeiro a ir embora.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Você colocou o celular no silencioso. Ele continua fazendo barulho na sua cabeça.",
+      "categoria": "internet"
+    },
+    {
+      "texto": "Você assistiu a um vídeo de dez segundos e perdeu uma hora. O algoritmo agradece.",
+      "categoria": "internet"
     }
   ]
 }
