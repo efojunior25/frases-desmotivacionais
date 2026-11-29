@@ -1162,6 +1162,110 @@
     {
       "texto": "Feliz ano novo para quem já tem planos. Para o resto, feliz quarta-feira de janeiro.",
       "categoria": "ano-novo"
+    },
+    {
+      "texto": "O despertador tocou às sete. Você tinha acordado às cinco, só para ter medo dele.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "Segunda-feira tem cara de amanhã. E de ontem também.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "A sua disposição voltou de férias. Você não.",
+      "categoria": "segunda-feira"
+    },
+    {
+      "texto": "O e-mail urgente chegou na sexta às dezoito horas. Nada urgente acontece às dezoito.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "A equipe é multidisciplinar: cada um faz uma parte, e você faz o resto.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "O plano de carreira está em revisão desde que você entrou.",
+      "categoria": "trabalho"
+    },
+    {
+      "texto": "Ele disse que não é hora de namorar. Pelo visto, nunca é a sua.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Ela mandou um emoji de coração. Você interpretou como proposta.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "O casal do aplicativo de entrega é o único que sempre se entende.",
+      "categoria": "amor"
+    },
+    {
+      "texto": "Você fez o treino de perna: subiu escada até o terceiro andar, pela primeira vez.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "A academia tem sauna, piscina e personal. Só falta você.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "O seu treino é uma música no fone e um alongamento na cadeira.",
+      "categoria": "academia"
+    },
+    {
+      "texto": "O cartão de crédito é a forma mais rápida de ter o que não pode pagar.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "A poupança rende pouco, mas é o único lugar onde o seu dinheiro fica quieto.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "Você disse que ia cortar gastos. O primeiro corte foi no seu sono.",
+      "categoria": "dinheiro"
+    },
+    {
+      "texto": "O resumo da aula ficou pronto no dia da prova. Ninguém leu.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "O professor disse que a matéria cai na prova. Caiu, e você não estudou.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "O TCC tem capa, sumário e introdução. Falta o resto, que é o trabalho.",
+      "categoria": "estudos"
+    },
+    {
+      "texto": "Você virou gente grande. Agora é você que procura o controle remoto.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "A vida adulta tem um botão de soneca. Só que ele é o salário.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "Você planejou a aposentadoria aos quarenta. Esqueceu de começar aos vinte.",
+      "categoria": "vida-adulta"
+    },
+    {
+      "texto": "O tio pergunta de você sem perguntar nada. É o jeito dele de dizer oi.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Sua tia manda bom dia pelo grupo, com um sermão em anexo.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "No aniversário da avó, todos cantam. Você só lembra da letra da metade.",
+      "categoria": "familia"
+    },
+    {
+      "texto": "Você deixou o post no rascunho. Ele continua lá, esperando alguém ler.",
+      "categoria": "internet"
+    },
+    {
+      "texto": "O comentário que você escreveu e apagou sobreviveu no print de alguém.",
+      "categoria": "internet"
     }
   ]
 }
