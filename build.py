@@ -146,8 +146,24 @@ def protegido(codigo):
     )
 
 
-def anuncio(chave, classe):
-    codigo = protegido(ANUNCIOS.get(chave, "").strip())
+def gate_responsivo(codigo_pc, codigo_celular):
+    """Escreve o anúncio de celular (320x50) ou o de computador (728x90), conforme a largura da tela.
+
+    Só um dos dois é carregado. A escolha é feita quando a página é lida.
+    """
+    pc = json.dumps(codigo_pc).replace("</", "<\\/").replace("<!--", "<\\!--")
+    cel = json.dumps(codigo_celular).replace("</", "<\\/").replace("<!--", "<\\!--")
+    return (
+        "<script>try{if(localStorage.getItem('cookies')==='sim')document.write("
+        "matchMedia('(max-width: 767px)').matches?" + cel + ":" + pc
+        + ")}catch(e){}</script>"
+    )
+
+
+def anuncio(chave, classe, chave_celular=None):
+    pc = ANUNCIOS.get(chave, "").strip()
+    cel = ANUNCIOS.get(chave_celular, "").strip() if chave_celular else ""
+    codigo = gate_responsivo(pc, cel) if (pc and cel) else protegido(pc)
     return f'<div class="anuncio {classe}">{codigo}</div>' if codigo else ""
 
 
@@ -231,7 +247,7 @@ def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", index
   <nav class="categorias" aria-label="Categorias"><div class="categorias-linha">{menu}</div></nav>
 </header>
 {destaque}
-{anuncio("topo", "anuncio-topo")}
+{anuncio("topo", "anuncio-topo", "topo_celular")}
 <div class="conteudo">
 {corpo}
 </div>

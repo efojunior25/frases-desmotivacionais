@@ -42,7 +42,7 @@
 |---|---|---|
 | Analytics | Web Analytics já cadastrado para `frasesdesmotivacionais.com.br`, com injeção automática, e o painel já mostra visitas. O HTML publicado ainda não traz o script. `cloudflare_analytics_token` continua vazio de propósito | Manter vazio, para não contar visitas duas vezes. Confirmar no painel após o próximo deploy |
 | Conta Cloudflare dedicada | Feita: a conta do site está separada da conta pessoal | Nenhuma. Os outros projetos ficam na conta pessoal |
-| Conta Adsterra e aprovação do site | Feito: site cadastrado e aprovado na conta `efojunior25`, que também tem o prupru.org. O site tem 9 blocos ativos, os mesmos formatos do prupru.org. Códigos de 4 blocos no `config.json`: topo (728x90), entre frases (Native), lateral (300x250) e rodapé (468x60). O slot de cabeçalho ficou vazio, porque o banner 320x50 ficava invisível dentro do `<head>`. Popunder, Social Bar, 160x300 e 160x600 ficam sem slot | Testado no domínio ao vivo: os três iframes visíveis carregam conteúdo, sem erro. Pendente: o topo de 728 px pode ser cortado no celular. Avaliar usar o 320x50 no celular |
+| Conta Adsterra e aprovação do site | Feito: site cadastrado e aprovado na conta `efojunior25`, que também tem o prupru.org. O site tem 9 blocos ativos, os mesmos formatos do prupru.org. Códigos de 4 blocos no `config.json`: topo (728x90), entre frases (Native), lateral (300x250) e rodapé (468x60). O slot de cabeçalho ficou vazio, porque o banner 320x50 ficava invisível dentro do `<head>`. Popunder, Social Bar, 160x300 e 160x600 ficam sem slot | Testado no domínio ao vivo: os três iframes visíveis carregam conteúdo, sem erro. No celular (até 767 px), o topo mostra o 320x50 em vez do 728x90 |
 | Google Search Console | Feito: domínio verificado por registro TXT no DNS do Cloudflare, e `sitemap.xml` enviado (242 URLs, status "Processado") | Acompanhar indexação e erros na aba Páginas |
 | Política de privacidade | Feito: cita a Adsterra como parceira e tem data fixa (29/11/2026). A menção só fica correta depois que a conta for aprovada e o código estiver no ar | Conferir o texto quando a Adsterra for ativada |
 | Testes automatizados | Nenhum | Aceitável agora. O build é validado a cada mudança |
@@ -137,7 +137,7 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 - Criar a conta Cloudflare dedicada, ativar o Web Analytics e colar o token em `config.json`.
 - Cadastrar o site no Google Search Console e enviar o `sitemap.xml`.
-- Feito: conta Adsterra criada, site aprovado, quatro blocos ativos no site e conferidos no domínio. Falta decidir o formato do topo no celular.
+- Feito: conta Adsterra criada, site aprovado, quatro blocos ativos no site e conferidos no domínio. O topo troca 728x90 por 320x50 no celular (largura até 767 px), na leitura da página.
 - Feito: texto visível da frase nas páginas e cartões, e data fixa na política de privacidade, citando o Adsterra.
 - Testar o código de anúncio em ambiente local antes de publicar.
 - Criar 30 frases novas, em lotes nos fins de semana.
