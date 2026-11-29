@@ -127,6 +127,19 @@ A proposta: o link que o visitante compartilha abre um smartlink da rede de anú
 
 ---
 
+### 3.8 Outras redes avaliadas (29/11/2026)
+
+Um texto de outra conversa sugeria MGID, Ezoic, Mediavine e Taboola para um site de vagas com 1.000 visitas por dia. A conclusão para este site:
+
+- **O texto não se aplica diretamente.** Era um site de vagas, com redes de CPC em vagas patrocinadas. O FRASES é um site de frases.
+- **Limites de entrada**, segundo as fontes consultadas. Confirmar direto em cada rede antes de aplicar:
+  - Mediavine Journey: 1.000 sessões premium por mês desde 15/01/2026, segundo fontes secundárias. O texto colado dizia 10.000. Exige o GA4 conectado, e o FRASES usa o Web Analytics do Cloudflare.
+  - Ezoic: fontes indicam 250.000 usuários mensais para novos cadastros, mas as informações são conflitantes.
+  - MGID: 3.000 visitantes únicos por dia ou 90.000 por mês, segundo a página oficial de ajuda.
+- **Conclusão:** nenhuma dessas redes está ao alcance do FRASES hoje. Continuar com o Adsterra e revisar a escolha no dia 60, com o RPM real.
+- **Anúncios de apostas e adultos:** na criação dos blocos do FRASES, a opção de anúncios adultos estava desligada. Não encontrei no painel um controle para bloquear apostas. Confirmar com o suporte do Adsterra antes de depender disso.
+- **Formatos:** o site usa só banners. Popunder e Social Bar não têm posição no site, o que atende ao receio de anúncios invasivos.
+
 ## 4. Roadmap de 30 / 60 / 90 dias
 
 **Datas.** Início em 29/11/2026. Dia 30: 29/12/2026. Dia 60: 28/01/2027. Dia 90: 28/02/2027.
