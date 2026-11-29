@@ -44,6 +44,11 @@
       "slug": "internet",
       "nome": "Internet",
       "descricao": "Frases desmotivacionais sobre redes sociais, curtidas que não vêm e o algoritmo que te ignora."
+    },
+    {
+      "slug": "natal",
+      "nome": "Natal",
+      "descricao": "Frases desmotivacionais para o fim de ano, quando a ceia pesa mais do que o ano inteiro."
     }
   ],
   "frases": [
@@ -1056,6 +1061,54 @@
     {
       "texto": "Você assistiu a um vídeo de dez segundos e perdeu uma hora. O algoritmo agradece.",
       "categoria": "internet"
+    },
+    {
+      "texto": "Amigo oculto: você tirou a pessoa que mais detesta. Ela tirou você também.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "A ceia começa às oito e só acaba quando o tio conta a história da própria vida.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "O Papai Noel existe. Só que o presente foi parcelado em doze vezes.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "Dezembro chega com promessa de paz. Termina com briga por causa da farofa.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "O presente de Natal chega sempre atrasado. Igual ao aumento.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "Ano novo, vida nova. Os mesmos problemas, uma agenda nova.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "Feliz Natal para quem tem onde comemorar. Para os outros, feliz domingo.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "Você prometeu emagrecer até o Natal. O Natal chegou e você só cresceu.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "A árvore de Natal tem mais luzes do que as suas ideias para o ano novo.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "Mandou cartão de Natal para o grupo inteiro. Ninguém respondeu, mas todo mundo viu.",
+      "categoria": "natal"
+    },
+    {
+      "texto": "Na ceia, a pergunta é sempre a mesma: e aí, vai casar ou não?",
+      "categoria": "natal"
+    },
+    {
+      "texto": "O bom velhinho sabe quem foi bonzinho. Por isso você ganhou meia de presente.",
+      "categoria": "natal"
     }
   ]
 }
