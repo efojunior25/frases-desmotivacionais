@@ -49,6 +49,11 @@
       "slug": "natal",
       "nome": "Natal",
       "descricao": "Frases desmotivacionais para o fim de ano, quando a ceia pesa mais do que o ano inteiro."
+    },
+    {
+      "slug": "ano-novo",
+      "nome": "Ano novo",
+      "descricao": "Frases desmotivacionais para a virada do ano, com resoluções que duram até o dia 2."
     }
   ],
   "frases": [
@@ -1109,6 +1114,54 @@
     {
       "texto": "O bom velhinho sabe quem foi bonzinho. Por isso você ganhou meia de presente.",
       "categoria": "natal"
+    },
+    {
+      "texto": "Em janeiro você vai à academia todo dia. Em fevereiro, só paga a mensalidade.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "A lista de metas do ano novo tem três itens. Um é acordar cedo. Os outros dois são desculpas.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "Virada de ano: você prometeu mudar tudo. Começou pelo filtro da foto.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "Contagem regressiva: dez, nove, oito… e a vontade de voltar a dormir.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "O champanhe foi caro e a ressaca foi barata. A conta chega em janeiro.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "Você pulou as sete ondas pedindo um salário melhor. O mar entendeu outra coisa.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "À meia-noite, ao som dos fogos, você pediu saúde, amor e dinheiro. Ganhou um pouco de fumaça.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "O ano que vem vai ser diferente. Assim como esse também ia ser.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "Resolução de ano novo: começar amanhã. Amanhã é a resolução de todos os anos.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "Retrospectiva do ano: você sobreviveu. Não tem nada no currículo, mas sobreviveu.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "O réveillon acabou e a parcela do cartão continua firme.",
+      "categoria": "ano-novo"
+    },
+    {
+      "texto": "Feliz ano novo para quem já tem planos. Para o resto, feliz quarta-feira de janeiro.",
+      "categoria": "ano-novo"
     }
   ]
 }
