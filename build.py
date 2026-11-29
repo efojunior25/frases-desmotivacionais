@@ -214,6 +214,7 @@ def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", index
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="8249fd675afd16f33506ae95bc6ed692">
 <title>{escape(titulo)}</title>
 <meta name="description" content="{escape(descricao)}">
 <link rel="canonical" href="{canonica}">
