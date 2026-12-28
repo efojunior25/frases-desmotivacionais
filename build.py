@@ -95,13 +95,17 @@ def desenhar(frase, W, H, margem, rodape, tam_max, marca_tam):
     fundo, cor = paleta(frase)
     img = Image.new("RGB", (W, H), fundo)
     d = ImageDraw.Draw(img)
-    area_h = H - 2 * margem - rodape
+    area_w, area_h = W - 2 * margem, H - 2 * margem - rodape
     for tam in range(tam_max, 40, -4):
         fonte = ImageFont.truetype(str(FONTE_TITULO), tam)
-        linhas = quebrar(d, frase["texto"], fonte, W - 2 * margem)
+        linhas = quebrar(d, frase["texto"], fonte, area_w)
         altura_linha = int(tam * 1.18)
-        if altura_linha * len(linhas) <= area_h:
+        # confere a largura também: a quebra não parte palavras, e uma palavra comprida sairia da imagem
+        cabe_na_largura = all(d.textlength(linha, font=fonte) <= area_w for linha in linhas)
+        if cabe_na_largura and altura_linha * len(linhas) <= area_h:
             break
+    else:
+        raise SystemExit(f"A frase nº {frase['num']} não cabe na imagem {W}x{H}: {frase['texto']}")
     y = (H - rodape - altura_linha * len(linhas)) // 2
     for linha in linhas:
         d.text((margem, y), linha, font=fonte, fill=cor)
@@ -493,7 +497,7 @@ def main():
     cache = RAIZ / ".cache-img"
     cache.mkdir(exist_ok=True)
     for f in FRASES:
-        chave = hashlib.md5(f"{f['texto']}|{paleta(f)}|{DOMINIO}|v1".encode()).hexdigest()[:12]
+        chave = hashlib.md5(f"{f['texto']}|{paleta(f)}|{DOMINIO}|v2".encode()).hexdigest()[:12]
         jpg, webp = cache / f"{chave}.jpg", cache / f"{chave}.webp"
         if not jpg.exists():
             gerar_imagem(f, jpg, webp)
