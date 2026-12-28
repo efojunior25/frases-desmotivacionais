@@ -118,6 +118,19 @@ async function entrar(page) {
   await clicarBotaoPorTexto(page, ['Agora não', 'Not Now'], { espera: 3000 });
 }
 
+// Diz por que o login não passou, sem copiar textos da tela para o log público
+async function diagnosticarLogin(page) {
+  const { campoSenha, texto } = await page.evaluate(() => ({
+    campoSenha: !!document.querySelector('input[type="password"]'),
+    texto: document.body.innerText
+  }));
+  let motivo = 'não identificado';
+  if (/incorrect|incorreta|wasn.t right|doesn.t match/i.test(texto)) motivo = 'usuário ou senha recusados';
+  else if (/security code|c[oó]digo|confirm it.s you|confirme que|suspicious|incomum/i.test(texto)) motivo = 'o Instagram pediu verificação';
+  else if (/wait a few minutes|aguarde alguns minutos|try again later|tente novamente mais tarde/i.test(texto)) motivo = 'o Instagram pediu para esperar';
+  console.error(`🔐 Login: campo de senha na tela: ${campoSenha ? 'sim' : 'não'}; motivo: ${motivo}`);
+}
+
 // ---------- publicação ----------
 
 async function publicar(page, imagem, texto, teste) {
@@ -187,7 +200,7 @@ async function main() {
     headless: modo !== '--login',
     userDataDir: NO_GITHUB ? undefined : PERFIL,
     defaultViewport: { width: 1280, height: 900 },
-    args: ARGUMENTOS_CHROME_INSTAGRAM
+    args: [...ARGUMENTOS_CHROME_INSTAGRAM, '--lang=pt-BR'] // os botões são procurados pelo texto
   });
   let page;
   try {
@@ -203,6 +216,7 @@ async function main() {
     }
 
     await entrar(page);
+    if (!(await page.$(SELETOR_CRIAR_POST))) await diagnosticarLogin(page);
     if (await publicar(page, imagem, legenda(frase), modo === '--teste')) {
       fs.writeFileSync(HISTORICO, `${JSON.stringify([...postadas, frase.slug], null, 2)}\n`);
       console.log('✅ Publicado.');
