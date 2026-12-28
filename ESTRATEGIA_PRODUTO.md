@@ -31,7 +31,7 @@
 | Páginas e SEO | 308 páginas geradas: início, paginação, categorias, frases, sobre, contato, privacidade. Inclui sitemap, robots, canonical e Open Graph. |
 | Compartilhamento | WhatsApp, Facebook, Pinterest, X, Telegram, download da imagem e compartilhamento nativo (Instagram etc.) no celular. |
 | Busca e frase aleatória | Feitas no navegador, usando `busca.json`. Funciona bem nesta escala. |
-| Cookies (LGPD) | Banner com Aceitar e Recusar. Os anúncios só entram na página depois do aceite: o código é escrito durante a leitura da página e, ao aceitar ou recusar depois de ter aceitado, a página recarrega. |
+| Cookies (LGPD) | Banner com Aceitar e Recusar. Os anúncios só entram na página depois do aceite: o código é escrito durante a leitura da página e, ao aceitar ou recusar depois de ter aceitado, a página recarrega. Exceção desde 27/12/2026: o script do Google AdSense entra no `<head>` de todas as páginas sem esperar o aceite, para o Google verificar o site. |
 | Slots de anúncio | Cinco posições em `config.json`. Quatro estão no ar (topo, entre frases, lateral e rodapé), e o topo troca para 320x50 no celular. O cabeçalho ficou vazio, porque o banner ficava invisível dentro do `<head>`. |
 | Hospedagem | Cloudflare Workers com assets estáticos. No plano gratuito, requisições de arquivos estáticos são ilimitadas. |
 | Build | `python3 build.py` roda sem erro. Gera 308 páginas, 750 imagens e um sitemap com 306 URLs. |
