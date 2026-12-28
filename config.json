@@ -5,6 +5,7 @@
   "email_contato": "contato@frasesdesmotivacionais.com.br",
   "frases_por_pagina": 10,
   "cloudflare_analytics_token": "",
+  "adsense_cliente": "ca-pub-8341850741892098",
   "anuncios": {
     "cabecalho_html": "",
     "topo": "<script>atOptions = {'key' : 'a8b2c6c746a42a3ffdc05bf8deb5bc5b', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/a8b2c6c746a42a3ffdc05bf8deb5bc5b\"></script>",

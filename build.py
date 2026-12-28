@@ -39,7 +39,7 @@ NOME = CONFIG["nome"]
 DOMINIO = re.sub(r"^https?://", "", URL)
 ANUNCIOS = CONFIG.get("anuncios", {})
 POR_PAGINA = int(CONFIG.get("frases_por_pagina", 10))
-DATA_POLITICA = "29/11/2026"  # data da última mudança no texto da política de privacidade
+DATA_POLITICA = "27/12/2026"  # data da última mudança no texto da política de privacidade
 VERSAO_IMG = "2"  # aumente quando o desenho das imagens mudar: o navegador guarda /img/ por 30 dias
 ICONES = json.loads((RAIZ / "icones.json").read_text(encoding="utf-8"))
 
@@ -205,6 +205,13 @@ def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", index
             '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
             f'data-cf-beacon=\'{{"token": "{escape(CONFIG["cloudflare_analytics_token"])}"}}\'></script>'
         )
+    adsense = ""
+    if CONFIG.get("adsense_cliente"):
+        # sem protegido(): o Google precisa achar o script no HTML para verificar o site
+        adsense = (
+            '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+            f'?client={escape(CONFIG["adsense_cliente"])}" crossorigin="anonymous"></script>'
+        )
     atual = ' aria-current="page"'
     menu = "".join(
         f'<a href="/categoria/{c["slug"]}/"{atual if c["slug"] == ativo else ""}>{escape(c["nome"])}</a>'
@@ -238,6 +245,7 @@ def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", index
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fontes/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/estilo.css">
+{adsense}
 {protegido(ANUNCIOS.get("cabecalho_html", ""))}
 </head>
 <body>
@@ -463,6 +471,7 @@ def gerar_institucionais():
 <p>Não pedimos cadastro nem guardamos dados pessoais. Usamos o Cloudflare Web Analytics, que conta visitas sem cookies e sem identificar você.</p>
 <h2>Anúncios</h2>
 <p>Este site exibe anúncios da rede Adsterra, empresa parceira. A Adsterra pode usar cookies e tecnologias parecidas para mostrar anúncios e medir resultados, e tem a sua própria política de privacidade. Você pode limpar ou bloquear cookies nas configurações do seu navegador.</p>
+<p>O site também carrega o script do Google AdSense assim que a página é aberta. Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com">configurações de anúncios do Google</a> e saber mais sobre <a href="https://policies.google.com/technologies/partner-sites">como o Google usa dados de sites parceiros</a>.</p>
 <h2>Seus direitos (LGPD)</h2>
 <p>Você pode pedir informações ou a exclusão de dados escrevendo para <a href="mailto:{email}">{email}</a>.</p>""")
     corpo = """<main class="principal texto"><h1>Busca</h1>
