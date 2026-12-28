@@ -1,3 +1,6 @@
 dist/
 .cache-img/
 __pycache__/
+node_modules/
+robo-instagram/.perfil/
+robo-instagram/sessao.bin

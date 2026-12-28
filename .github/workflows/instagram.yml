@@ -1,0 +1,59 @@
+name: Robô Instagram
+
+on:
+  schedule:
+    # Dias úteis: 11:30 e 18:30 (horário de Natal/RN). Fins de semana: 08h, 12h, 16h e 20h.
+    - cron: '30 14,21 * * 1-5'
+    - cron: '5 11,15,19,23 * * 0,6'
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: 'Teste: vai até a legenda e não publica'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # grava o histórico de frases publicadas
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      TEM_CONTA: ${{ secrets.IG_USERNAME != '' && secrets.IG_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.TEM_CONTA == 'true'
+      - uses: actions/setup-node@v4
+        if: env.TEM_CONTA == 'true'
+        with:
+          node-version: '22'
+      - name: Sessão do Instagram (cifrada)
+        if: env.TEM_CONTA == 'true'
+        uses: actions/cache@v4
+        with:
+          path: robo-instagram/sessao.bin
+          key: ig-sessao-${{ github.run_id }}
+          restore-keys: ig-sessao-
+      - name: Publicar uma frase
+        if: env.TEM_CONTA == 'true'
+        env:
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          MODO: ${{ inputs.teste && '--teste' || '--post' }}
+        run: |
+          npm ci --prefix robo-instagram
+          node robo-instagram/poster.mjs "$MODO"
+      - name: Salvar histórico
+        if: env.TEM_CONTA == 'true' && inputs.teste != true
+        run: |
+          git add robo-instagram/postadas.json
+          if git diff --staged --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: registra frase publicada no Instagram [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
