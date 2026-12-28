@@ -2,9 +2,8 @@ name: Robô Instagram
 
 on:
   schedule:
-    # Dias úteis: 11:30 e 18:30 (horário de Natal/RN). Fins de semana: 08h, 12h, 16h e 20h.
-    - cron: '30 14,21 * * 1-5'
-    - cron: '5 11,15,19,23 * * 0,6'
+    # Todos os dias às 8h, 12h, 16h e 20h de Natal/RN (11, 15, 19 e 23 UTC). O GitHub pode atrasar.
+    - cron: '7 11,15,19,23 * * *'
   workflow_dispatch:
     inputs:
       teste:
