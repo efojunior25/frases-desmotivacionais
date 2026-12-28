@@ -485,7 +485,7 @@ def gerar_institucionais():
 
 
 def gerar_arquivos_extras():
-    busca = [{"t": f["texto"], "u": url_frase(f), "i": url_img(f, "-540.webp")} for f in FRASES]
+    busca = [{"t": f["texto"], "u": url_frase(f), "i": url_img(f, "-540.webp"), "c": f["categoria"]} for f in FRASES]
     (DIST / "busca.json").write_text(json.dumps(busca, ensure_ascii=False), encoding="utf-8")
     hoje = date.today().isoformat()
     paginas = lambda base, qtd: [f"{base}pagina/{n}/" for n in range(2, math.ceil(qtd / POR_PAGINA) + 1)]
