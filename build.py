@@ -40,6 +40,7 @@ DOMINIO = re.sub(r"^https?://", "", URL)
 ANUNCIOS = CONFIG.get("anuncios", {})
 POR_PAGINA = int(CONFIG.get("frases_por_pagina", 10))
 DATA_POLITICA = "29/11/2026"  # data da última mudança no texto da política de privacidade
+VERSAO_IMG = "2"  # aumente quando o desenho das imagens mudar: o navegador guarda /img/ por 30 dias
 ICONES = json.loads((RAIZ / "icones.json").read_text(encoding="utf-8"))
 
 
@@ -197,7 +198,7 @@ def icone(nome):
 
 def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", indexar=True, ativo=None, destaque=""):
     canonica = URL + caminho
-    og_img = imagem or f"{URL}/og-padrao.jpg"
+    og_img = imagem or f"{URL}/og-padrao.jpg?v={VERSAO_IMG}"
     analytics = ""
     if CONFIG.get("cloudflare_analytics_token"):
         analytics = (
@@ -291,10 +292,14 @@ def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", index
 """
 
 
+def url_img(f, sufixo=".jpg"):
+    return f"/img/{f['slug']}{sufixo}?v={VERSAO_IMG}"
+
+
 def botoes_compartilhar(f, grande=False):
     link = URL + url_frase(f)
     texto = f"{f['texto']} {link}"
-    img = f"{URL}/img/{f['slug']}.jpg"
+    img = URL + url_img(f)
     redes = [
         ("facebook", "Facebook", f"https://www.facebook.com/sharer/sharer.php?u={quote(link)}"),
         ("pinterest", "Pinterest", f"https://pinterest.com/pin/create/button/?url={quote(link)}&amp;media={quote(img)}&amp;description={quote(f['texto'])}"),
@@ -306,18 +311,18 @@ def botoes_compartilhar(f, grande=False):
         for n, r, u in redes
     )
     classe = "compartilhar compartilhar-grande" if grande else "compartilhar"
-    return f"""<div class="{classe}" data-link="{link}" data-img="/img/{f['slug']}.jpg" data-titulo="{escape(f['texto'])}">
+    return f"""<div class="{classe}" data-link="{link}" data-img="{url_img(f)}" data-titulo="{escape(f['texto'])}">
   <a class="btn btn-whats" href="https://wa.me/?text={quote(texto)}" target="_blank" rel="noopener">{icone("whatsapp")}<span>Enviar no WhatsApp</span></a>
   <div class="redes">
     {icones}
     <button class="rede rede-instagram btn-nativo" type="button" hidden aria-label="Compartilhar no Instagram e outros apps" title="Instagram e outros">{icone("instagram")}</button>
-    <a class="rede rede-baixar" href="/img/{f['slug']}.jpg" download="{f['slug']}.jpg" aria-label="Baixar imagem" title="Baixar imagem">{BAIXAR_SVG}</a>
+    <a class="rede rede-baixar" href="{url_img(f)}" download="{f['slug']}.jpg" aria-label="Baixar imagem" title="Baixar imagem">{BAIXAR_SVG}</a>
   </div>
 </div>"""
 
 
 def imagem_frase(f, grande=False):
-    src = f"/img/{f['slug']}.jpg" if grande else f"/img/{f['slug']}-540.webp"
+    src = url_img(f) if grande else url_img(f, "-540.webp")
     tam = 1080 if grande else 540
     carregamento = 'fetchpriority="high"' if grande else 'loading="lazy"'
     return (
@@ -438,7 +443,7 @@ def gerar_frase(f, anterior, proxima):
 {lateral()}"""
     titulo = f"{f['texto']} | {NOME}"
     descricao = f"Frase desmotivacional de {c['nome'].lower()}: {f['texto']} Baixe a imagem e compartilhe."
-    escrever(url_frase(f), pagina(titulo, descricao, url_frase(f), corpo, f"{URL}/img/{f['slug']}.jpg", "article", ativo=c["slug"]))
+    escrever(url_frase(f), pagina(titulo, descricao, url_frase(f), corpo, URL + url_img(f), "article", ativo=c["slug"]))
 
 
 def pagina_texto(caminho, titulo, html_corpo):
@@ -471,7 +476,7 @@ def gerar_institucionais():
 
 
 def gerar_arquivos_extras():
-    busca = [{"t": f["texto"], "u": url_frase(f), "i": f"/img/{f['slug']}-540.webp"} for f in FRASES]
+    busca = [{"t": f["texto"], "u": url_frase(f), "i": url_img(f, "-540.webp")} for f in FRASES]
     (DIST / "busca.json").write_text(json.dumps(busca, ensure_ascii=False), encoding="utf-8")
     hoje = date.today().isoformat()
     paginas = lambda base, qtd: [f"{base}pagina/{n}/" for n in range(2, math.ceil(qtd / POR_PAGINA) + 1)]
@@ -497,7 +502,7 @@ def main():
     cache = RAIZ / ".cache-img"
     cache.mkdir(exist_ok=True)
     for f in FRASES:
-        chave = hashlib.md5(f"{f['texto']}|{paleta(f)}|{DOMINIO}|v2".encode()).hexdigest()[:12]
+        chave = hashlib.md5(f"{f['texto']}|{paleta(f)}|{DOMINIO}|v{VERSAO_IMG}".encode()).hexdigest()[:12]
         jpg, webp = cache / f"{chave}.jpg", cache / f"{chave}.webp"
         if not jpg.exists():
             gerar_imagem(f, jpg, webp)
