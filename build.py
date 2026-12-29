@@ -172,6 +172,19 @@ def anuncio(chave, classe, chave_celular=None):
     return f'<div class="anuncio {classe}">{codigo}</div>' if codigo else ""
 
 
+def adsense(chave):
+    """Bloco do AdSense. Como os outros anúncios, só entra depois do aceite dos cookies."""
+    cliente, bloco = CONFIG.get("adsense_cliente"), CONFIG.get("adsense_blocos", {}).get(chave)
+    if not (cliente and bloco):
+        return ""
+    codigo = (
+        f'<ins class="adsbygoogle" style="display:block" data-ad-client="{escape(cliente)}" '
+        f'data-ad-slot="{escape(bloco)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+        "<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>"
+    )
+    return f'<div class="adsense">{protegido(codigo)}</div>'
+
+
 def url_frase(f):
     return f"/frase/{f['slug']}/"
 
@@ -363,6 +376,7 @@ def lateral():
   {anuncio("lateral", "anuncio-lateral")}
   <section class="caixa"><h2>Categorias</h2><ul class="lista-cats">{cats}</ul></section>
   <section class="caixa"><h2>Mais compartilhadas</h2><ul class="destaques">{destaques}</ul></section>
+  {adsense("lateral")}
 </aside>"""
 
 
@@ -372,6 +386,8 @@ def lista_com_anuncios(frases):
         partes.append(cartao(f))
         if i == 2:
             partes.append(anuncio("entre_frases", "anuncio-meio"))
+        if i == 5:
+            partes.append(adsense("meio"))
     return "\n".join(partes)
 
 
@@ -447,6 +463,7 @@ def gerar_frase(f, anterior, proxima):
   </article>
   {anuncio("entre_frases", "anuncio-meio")}
   <section class="relacionadas"><h2>Mais frases de {escape(c['nome'].lower())}</h2><ul class="grade">{relacionadas}</ul></section>
+  {adsense("meio")}
 </main>
 {lateral()}"""
     titulo = f"{f['texto']} | {NOME}"

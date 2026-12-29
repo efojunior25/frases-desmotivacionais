@@ -118,6 +118,8 @@ h1{margin:0;font-size:clamp(28px,4vw,40px)}
 /* Anúncios */
 .anuncio{display:flex;justify-content:center;margin:0 auto;max-width:100%;overflow:hidden}
 .anuncio:empty{display:none}
+.adsense{width:100%;min-width:0;overflow:hidden}
+.adsense ins[data-ad-status="unfilled"]{display:none!important}
 .anuncio-topo{padding:16px 16px 0;min-height:110px}
 .anuncio-meio{min-height:260px;margin:0 0 20px}
 .anuncio-lateral{min-height:260px;margin-bottom:20px}
