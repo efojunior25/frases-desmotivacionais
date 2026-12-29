@@ -41,6 +41,12 @@ function naEpoca(categoria, hoje = new Date()) {
   return true;
 }
 
+// Frase que fala em segunda-feira só sai na segunda
+function diaCerto(texto) {
+  const dia = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Fortaleza', weekday: 'short' }).format(new Date());
+  return dia === 'Mon' || !/segunda/i.test(texto);
+}
+
 async function proximaFrase(postadas) {
   const local = process.env.BUSCA; // para testar com dist/busca.json
   let lista;
@@ -53,7 +59,7 @@ async function proximaFrase(postadas) {
   // o arquivo vem da mais nova para a mais antiga; publica a mais antiga primeiro
   return lista.reverse()
     .map((f) => ({ texto: f.t, categoria: f.c, slug: f.u.split('/')[2] }))
-    .find((f) => !postadas.includes(f.slug) && naEpoca(f.categoria));
+    .find((f) => !postadas.includes(f.slug) && naEpoca(f.categoria) && diaCerto(f.texto));
 }
 
 function legenda(frase) {
@@ -210,7 +216,13 @@ async function main() {
     if (modo === '--login') {
       await page.goto('https://www.instagram.com/', { waitUntil: 'domcontentloaded' });
       console.log('👉 Entre na conta na janela que abriu. Ela fecha sozinha depois do login.');
-      await page.waitForSelector(SELETOR_CRIAR_POST, { timeout: 600000 });
+      // o login vale quando o cookie de sessão aparece, qualquer que seja a tela
+      const limite = Date.now() + 1800000;
+      while (!(await browser.cookies()).some((c) => c.name === 'sessionid' && c.domain.endsWith('instagram.com'))) {
+        if (Date.now() > limite) throw new Error('O login não foi concluído nesta janela.');
+        await esperar(2000);
+      }
+      await esperar(10000);
       console.log('✅ Sessão salva neste computador.');
       return;
     }
