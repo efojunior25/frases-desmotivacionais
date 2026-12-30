@@ -41,6 +41,7 @@ ANUNCIOS = CONFIG.get("anuncios", {})
 POR_PAGINA = int(CONFIG.get("frases_por_pagina", 10))
 DATA_POLITICA = "29/12/2026"  # data da última mudança no texto da política de privacidade
 VERSAO_IMG = "2"  # aumente quando o desenho das imagens mudar: o navegador guarda /img/ por 30 dias
+TEXTOS = json.loads((RAIZ / "textos.json").read_text(encoding="utf-8"))
 ICONES = json.loads((RAIZ / "icones.json").read_text(encoding="utf-8"))
 
 
@@ -293,6 +294,7 @@ def pagina(titulo, descricao, caminho, corpo, imagem=None, tipo="website", index
       <h2>O site</h2>
       <ul class="rodape-lista">
         <li><a href="/aleatoria/">Frase aleatória</a></li>
+        <li><a href="/textos/">Textos</a></li>
         <li><a href="/sobre/">Sobre</a></li>
         <li><a href="/contato/">Contato</a></li>
         <li><a href="/politica-de-privacidade/">Política de privacidade</a></li>
@@ -427,6 +429,33 @@ def bloco_destaque():
 </section>"""
 
 
+def sobre_categoria(slug):
+    paragrafos = TEXTOS["categorias"].get(slug)
+    if not paragrafos:
+        return ""
+    nome = CATEGORIAS[slug]["nome"].lower()
+    return (f'<section class="sobre-categoria"><h2>Sobre as frases de {escape(nome)}</h2>'
+            + "".join(f"<p>{escape(p)}</p>" for p in paragrafos) + "</section>")
+
+
+def bloco_texto(bloco):
+    """Um bloco de artigo: "## " vira subtítulo e [texto](/caminho/) vira link."""
+    if bloco.startswith("## "):
+        return f"<h2>{escape(bloco[3:])}</h2>"
+    return "<p>" + re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", r'<a href="\2">\1</a>', escape(bloco, quote=False)) + "</p>"
+
+
+def gerar_artigos():
+    itens = ""
+    for a in TEXTOS["artigos"]:
+        caminho = f"/textos/{a['slug']}/"
+        corpo = (f'<main class="principal texto"><div class="migalha"><a href="/">Início</a> › <a href="/textos/">Textos</a></div>'
+                 f'<h1>{escape(a["titulo"])}</h1>{"".join(bloco_texto(b) for b in a["blocos"])}</main>')
+        escrever(caminho, pagina(f"{a['titulo']} | {NOME}", a["descricao"], caminho, corpo, tipo="article"))
+        itens += f'<h2><a href="{caminho}">{escape(a["titulo"])}</a></h2><p>{escape(a["descricao"])}</p>'
+    pagina_texto("/textos/", "Textos", itens)
+
+
 def gerar_listagem(base, titulo_h1, intro, frases, titulo_pag, descricao, migalha, ativo=None, com_destaque=False):
     total = max(1, math.ceil(len(frases) / POR_PAGINA))
     for n in range(1, total + 1):
@@ -439,6 +468,7 @@ def gerar_listagem(base, titulo_h1, intro, frases, titulo_pag, descricao, migalh
   <p class="intro">{escape(intro)}</p>
   {lista_com_anuncios(parte)}
   {paginacao(base, n, total)}
+  {sobre_categoria(ativo) if n == 1 else ""}
 </main>
 {lateral()}"""
         destaque = bloco_destaque() if com_destaque and n == 1 else ""
@@ -507,12 +537,13 @@ def gerar_arquivos_extras():
     urls = ["/"] + paginas("/", len(FRASES)) + [f"/categoria/{c}/" for c in CATEGORIAS]
     for c in CATEGORIAS.values():
         urls += paginas(f"/categoria/{c['slug']}/", len(c["frases"]))
-    urls = urls + [url_frase(f) for f in FRASES] + ["/sobre/", "/contato/", "/politica-de-privacidade/"]
+    urls = urls + [url_frase(f) for f in FRASES] + ["/textos/"] + [f"/textos/{a['slug']}/" for a in TEXTOS["artigos"]] + ["/sobre/", "/contato/", "/politica-de-privacidade/"]
     # lastmod só onde a data é conhecida: a da frase, ou a da frase mais nova da listagem
     def mais_nova(frases):
         return max((f["data"] for f in frases if "data" in f), default=None)
 
     datas = {url_frase(f): f.get("data") for f in FRASES}
+    datas.update({f"/textos/{a['slug']}/": a["data"] for a in TEXTOS["artigos"]})
     for base, frases in [("/", FRASES)] + [(f"/categoria/{c['slug']}/", c["frases"]) for c in CATEGORIAS.values()]:
         for u in [base] + paginas(base, len(frases)):
             datas[u] = mais_nova(frases)
@@ -562,6 +593,7 @@ def main():
     for i, f in enumerate(FRASES):
         gerar_frase(f, FRASES[i - 1], FRASES[(i + 1) % len(FRASES)])
     gerar_institucionais()
+    gerar_artigos()
     gerar_arquivos_extras()
     print(f"Pronto: {len(FRASES)} frases, {len(CATEGORIAS)} categorias em {DIST}")
 
