@@ -503,13 +503,23 @@ def gerar_institucionais():
 def gerar_arquivos_extras():
     busca = [{"t": f["texto"], "u": url_frase(f), "i": url_img(f, "-540.webp"), "c": f["categoria"]} for f in FRASES]
     (DIST / "busca.json").write_text(json.dumps(busca, ensure_ascii=False), encoding="utf-8")
-    hoje = date.today().isoformat()
     paginas = lambda base, qtd: [f"{base}pagina/{n}/" for n in range(2, math.ceil(qtd / POR_PAGINA) + 1)]
     urls = ["/"] + paginas("/", len(FRASES)) + [f"/categoria/{c}/" for c in CATEGORIAS]
     for c in CATEGORIAS.values():
         urls += paginas(f"/categoria/{c['slug']}/", len(c["frases"]))
     urls = urls + [url_frase(f) for f in FRASES] + ["/sobre/", "/contato/", "/politica-de-privacidade/"]
-    itens = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{hoje}</lastmod></url>" for u in urls)
+    # lastmod só onde a data é conhecida: a da frase, ou a da frase mais nova da listagem
+    def mais_nova(frases):
+        return max((f["data"] for f in frases if "data" in f), default=None)
+
+    datas = {url_frase(f): f.get("data") for f in FRASES}
+    for base, frases in [("/", FRASES)] + [(f"/categoria/{c['slug']}/", c["frases"]) for c in CATEGORIAS.values()]:
+        for u in [base] + paginas(base, len(frases)):
+            datas[u] = mais_nova(frases)
+    itens = "".join(
+        f"<url><loc>{URL}{u}</loc>" + (f"<lastmod>{datas[u]}</lastmod>" if datas.get(u) else "") + "</url>"
+        for u in urls
+    )
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{itens}</urlset>',
         encoding="utf-8")

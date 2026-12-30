@@ -1,0 +1,34 @@
+name: Frases diárias
+
+on:
+  schedule:
+    # Todos os dias às 6h07 de Natal/RN (9h07 UTC), antes do robô do Instagram das 8h. O GitHub pode atrasar.
+    - cron: '7 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frases-diarias
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Acrescentar as frases do dia
+        run: python3 agendar.py
+      - name: Conferir o site e enviar
+        run: |
+          if git diff --quiet frases.json; then exit 0; fi
+          pip install -r requirements.txt
+          python3 build.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publica as frases do dia" frases.json
+          git pull --rebase origin main
+          git push origin HEAD:main
