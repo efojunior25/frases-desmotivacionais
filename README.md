@@ -9,6 +9,12 @@ Site estático (sem backend) gerado por `build.py` e publicado no Cloudflare Pag
 - `fontes/`: Archivo Black e Work Sans (licença OFL).
 - `python3 build.py` gera tudo em `dist/`: páginas, imagens 1080×1080 de cada frase, sitemap e busca.
 
+## Frases diárias
+- `fila/lote-NN.json`: frases esperando a vez, cada uma com `data`. Só saem os lotes com `"status": "aprovado"`.
+- `agendar.py`: passa até 2 frases por dia para o `frases.json`.
+- `.github/workflows/frases-diarias.yml`: roda o `agendar.py` às 6h (Natal/RN) e envia para a `main`, o que publica o site.
+- Para pausar: desative o workflow "Frases diárias" na aba Actions do GitHub.
+
 ## Rodar no computador
     pip install -r requirements.txt
     python3 build.py
