@@ -15,6 +15,9 @@ Site estático (sem backend) gerado por `build.py` e publicado no Cloudflare Pag
 - `.github/workflows/frases-diarias.yml`: roda o `agendar.py` às 6h (Natal/RN) e envia para a `main`, o que publica o site.
 - Para pausar: desative o workflow "Frases diárias" na aba Actions do GitHub.
 
+## Textos
+`textos.json` tem a introdução de cada categoria e os artigos de `/textos/`.
+
 ## Rodar no computador
     pip install -r requirements.txt
     python3 build.py
