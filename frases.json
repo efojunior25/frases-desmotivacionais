@@ -2066,6 +2066,16 @@
     {
       "texto": "Feliz ano novo para quem tem sonhos. Para os outros, feliz 2027 com a mesma conta.",
       "categoria": "ano-novo"
+    },
+    {
+      "texto": "Feliz ano novo com muita saúde. A saúde do bolso foi a primeira a sair.",
+      "categoria": "ano-novo",
+      "data": "2026-12-31"
+    },
+    {
+      "texto": "Deseje sucesso no ano novo. Ele vai demorar até o próximo réveillon.",
+      "categoria": "ano-novo",
+      "data": "2026-12-31"
     }
   ]
 }
