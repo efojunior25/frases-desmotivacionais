@@ -2076,6 +2076,16 @@
       "texto": "Deseje sucesso no ano novo. Ele vai demorar até o próximo réveillon.",
       "categoria": "ano-novo",
       "data": "2026-12-31"
+    },
+    {
+      "texto": "Faça um pedido à meia-noite. O pedido foi para o mesmo lugar do ano passado.",
+      "categoria": "ano-novo",
+      "data": "2027-01-01"
+    },
+    {
+      "texto": "Vista branco e espere a sorte. A sorte disse que não vestiu nada.",
+      "categoria": "ano-novo",
+      "data": "2027-01-01"
     }
   ]
 }
